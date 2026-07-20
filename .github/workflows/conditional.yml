@@ -1,0 +1,18 @@
+name: Conditional Step Kata
+
+on:
+    push:
+        
+
+jobs:
+    conditional:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Runs tests
+              run: echo "Running tests"
+            - name: is deploying
+              if: ${{ github.ref == 'refs/heads/main' }}
+              run: echo "Deploying to production"
+    
+    
